@@ -3,6 +3,63 @@
 // each step naming the component ids it touches. stack: the tech, grouped by the layer it serves.
 
 export const BLUEPRINTS = {
+  rehearse: {
+    question: 'What happens in a practice round',
+    caption: 'The assistant can read the code but never edit it, and fixed rules do the grading.',
+    stages: [
+      {
+        label: 'Set up',
+        nodes: [
+          { id: 'template', name: 'Round template', tech: 'JSON · Zod', detail: 'Each round format is a JSON file checked by a Zod schema. It sets the timer, what the assistant can see, and the message budget.' },
+          { id: 'bugs', name: 'Seeded bugs', tech: '6 drawn per attempt', detail: 'Each challenge has a pool of seeded bugs and an attempt draws six, so the same repository can be practiced again with different bugs.' },
+        ],
+      },
+      {
+        label: 'Work',
+        parallel: true,
+        nodes: [
+          { id: 'ide', name: 'Browser IDE', tech: 'React · Monaco', detail: 'A multi-file editor in the browser, next to the task, the tests, and the assistant.' },
+          { id: 'terminal', name: 'Terminal', tech: 'xterm.js · WebSocket · node-pty', detail: 'A real terminal, connected over WebSocket to a node-pty server.' },
+          { id: 'assistant', name: 'AI assistant', tech: 'Claude or Gemini · Vercel AI SDK', detail: 'Reads, searches, and lists files in the attempt, and can never change them. In the untrusted round, some of its fixes are subtly wrong on purpose.' },
+        ],
+      },
+      {
+        label: 'Record',
+        nodes: [
+          { id: 'log', name: 'Session log', tech: 'Telemetry events', detail: 'Test runs, pastes, diffs, and timing are recorded as the round goes on. Grading reads from this log.' },
+        ],
+      },
+      {
+        label: 'Score',
+        nodes: [
+          { id: 'sandbox', name: 'Scored run', tech: 'Docker · network off', detail: 'The workspace is copied into a fresh sandbox with the original tests restored, so editing or deleting tests never changes the score.' },
+          { id: 'rules', name: 'Rule-based grading', tech: '7 process areas · versioned', detail: 'Fixed, versioned rules grade seven process areas from the session log. The model never sets a score.' },
+        ],
+      },
+      {
+        label: 'Review',
+        nodes: [
+          { id: 'report', name: 'Report', tech: 'Bands · suggestions', detail: 'Shows how each area was graded and, after an untrusted round, which wrong AI fixes were caught and which were shipped.' },
+        ],
+      },
+    ],
+    trace: [
+      { title: 'You pick a round', body: 'A template sets the rules for the round, and six seeded bugs are drawn for the attempt.', nodes: ['template', 'bugs'] },
+      { title: 'You work in the browser', body: 'Edit in Monaco and run commands in a real terminal, with no local setup for the repository.', nodes: ['ide', 'terminal'] },
+      { title: 'You ask the assistant', body: 'It reads the code and answers, but the fix is always yours to write and check.', nodes: ['assistant', 'ide'] },
+      { title: 'The process is recorded', body: 'Test runs, pastes, diffs, and timing go into the session log.', nodes: ['log'] },
+      { title: 'Tests run in a clean sandbox', body: 'A scored run uses a fresh copy with the original tests restored and networking off.', nodes: ['sandbox'] },
+      { title: 'Rules grade how you worked', body: 'Seven process areas are graded from the log, and the report explains each one.', nodes: ['rules', 'report'] },
+    ],
+    stack: [
+      { layer: 'Interface', items: ['React', 'TypeScript', 'Monaco Editor', 'xterm.js'] },
+      { layer: 'Server', items: ['Node.js', 'Express', 'WebSocket', 'node-pty'] },
+      { layer: 'AI', items: ['Vercel AI SDK', 'Claude', 'Gemini'] },
+      { layer: 'Isolation', items: ['Docker'] },
+      { layer: 'Quality', items: ['Zod', 'Vitest'] },
+    ],
+  },
+
   codepulse: {
     question: 'What happens when you push a commit',
     caption: 'Every push fans out to five parallel jobs and fans back in to one score.',
@@ -17,33 +74,33 @@ export const BLUEPRINTS = {
         label: 'Ingest',
         nodes: [
           { id: 'api', name: 'Express API', tech: 'Node.js · Clerk JWT', detail: 'The API authenticates the caller, resolves the repository, and acts as the BullMQ producer. It also hosts the Socket.IO server and the agent endpoints.' },
-          { id: 'queue', name: 'Job queue', tech: 'BullMQ on Redis', detail: 'One push becomes five jobs. Redis holds the queue, so workers retry and scale independently of the API that accepted the webhook.' },
+          { id: 'queue', name: 'Job queue', tech: 'BullMQ on Redis', detail: 'One push becomes five jobs. Redis holds the queue, so workers retry with backoff and scale independently of the API that accepted the webhook.' },
         ],
       },
       {
         label: 'Analyse in parallel',
         parallel: true,
         nodes: [
-          { id: 'complexity', name: 'Complexity', tech: 'escomplex · 25% of score', detail: 'Finds functions with high cyclomatic complexity. Weighted at 25% of the health score.' },
+          { id: 'complexity', name: 'Complexity', tech: 'JS/TS analyzer · 25% of score', detail: 'Finds functions with high cyclomatic complexity. Weighted at 25% of the health score.' },
           { id: 'vuln', name: 'Vulnerabilities', tech: 'npm audit · 25%', detail: 'Reads critical, high, and moderate CVEs from the dependency tree. Weighted at 25%.' },
-          { id: 'deadcode', name: 'Dead code', tech: 'ts-prune · 15%', detail: 'Flags unused exports and orphaned modules. Weighted at 15%.' },
+          { id: 'deadcode', name: 'Dead code', tech: 'JS/TS analyzer · 15%', detail: 'Flags unused exports and orphaned modules. Weighted at 15%.' },
           { id: 'coverage', name: 'Coverage', tech: 'CI artifacts · 20%', detail: 'Reads test coverage from CI artifacts and reports the gaps. Weighted at 20%.' },
-          { id: 'drift', name: 'Architectural drift', tech: 'Embeddings · pgvector · 15%', detail: 'Each file is embedded, and drift shows up as cosine distance from the rest of its module. The pgvector search returns in under 50ms. Weighted at 15%.' },
+          { id: 'drift', name: 'Architectural drift', tech: 'Embeddings · pgvector · 15%', detail: 'Each file is embedded, and files below 0.72 cosine similarity to their 5 nearest neighbors are flagged. Weighted at 15%.' },
         ],
       },
       {
         label: 'Combine',
         nodes: [
-          { id: 'aggregator', name: 'Aggregator', tech: 'Weighted 0–100 score', detail: 'Runs once the five jobs finish: computes the weighted score, writes a snapshot and its findings, then queues K-Means clustering and the AI insights job.' },
-          { id: 'db', name: 'PostgreSQL', tech: 'Prisma · pgvector · 14 models', detail: 'Multi-tenant relational data and file embeddings live in one database, so drift detection and semantic search are ordinary queries next to the rest of the data.' },
+          { id: 'aggregator', name: 'Aggregator', tech: 'Weighted 0 to 100 score', detail: 'Runs once the five jobs finish: computes the weighted score, writes a snapshot and its findings, then queues K-Means clustering and the AI insights job.' },
+          { id: 'db', name: 'PostgreSQL', tech: '6-state runs · pgvector', detail: 'A 6-state machine tracks every run, results are written once per (run, category), and a sweeper recovers stale runs. Multi-tenant relational data and file embeddings live in one database, so drift detection and semantic search are ordinary queries next to the rest of the data.' },
         ],
       },
       {
         label: 'Deliver',
         nodes: [
-          { id: 'pr', name: 'PR health comment', tech: 'GitHub App', detail: 'The score and what moved it are posted back on the pull request, where the change is being reviewed.' },
+          { id: 'pr', name: 'PR health comment', tech: 'GitHub App', detail: 'The score and what moved it are posted back on the pull request, where the change is being reviewed. The comment is claimed in the database first, so a retry cannot post it twice.' },
           { id: 'live', name: 'Live dashboard', tech: 'Redis Pub/Sub → Socket.IO', detail: 'The aggregator publishes to Redis Pub/Sub and the API relays it over Socket.IO, so open dashboards update without a refresh.' },
-          { id: 'agents', name: 'AI agents', tech: 'Tool-calling · SSE · MCP', detail: 'Chat, root-cause, debate, and codebase-tour agents stream over SSE with six tools into the repository. The same tools are exposed to Claude and Cursor through an MCP server.' },
+          { id: 'agents', name: 'AI agents', tech: 'Tool-calling · SSE · MCP', detail: 'Chat, root-cause, debate, and codebase-tour agents stream over SSE and share one 7-tool registry. The same tools are exposed through an MCP server over stdio and HTTP/SSE.' },
         ],
       },
     ],
@@ -51,9 +108,9 @@ export const BLUEPRINTS = {
       { title: 'A commit lands', body: 'GitHub sends the push event to the API. The HMAC signature is checked first, so only real GitHub deliveries can start work.', nodes: ['push', 'api'] },
       { title: 'One push becomes five jobs', body: 'The API enqueues complexity, vulnerability, dead-code, coverage, and drift jobs on BullMQ and returns immediately. Nothing heavy runs in the request.', nodes: ['queue'] },
       { title: 'Five workers run side by side', body: 'Each signal has its own worker, so total time is the slowest analysis rather than the sum of all five.', nodes: ['complexity', 'vuln', 'deadcode', 'coverage', 'drift'] },
-      { title: 'Fan back in to one score', body: 'The aggregator weights the five results into a single 0–100 score and stores a snapshot with its findings. Push to score takes under 60 seconds.', nodes: ['aggregator', 'db'] },
+      { title: 'Fan back in to one score', body: 'The aggregator weights the five results into a single 0 to 100 score and stores a snapshot with its findings.', nodes: ['aggregator', 'db'] },
       { title: 'The result goes where people are', body: 'A health comment lands on the pull request and every open dashboard updates live through Redis Pub/Sub and Socket.IO.', nodes: ['pr', 'live'] },
-      { title: 'Then you can ask why', body: 'Agents answer questions about the change with retrieval over the embedded codebase, streaming the first tokens in under 400ms.', nodes: ['agents', 'db'] },
+      { title: 'Then you can ask why', body: 'Agents answer questions about the change with retrieval over the embedded codebase, streaming as they work.', nodes: ['agents', 'db'] },
     ],
     stack: [
       { layer: 'Interface', items: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'Recharts'] },
@@ -66,7 +123,7 @@ export const BLUEPRINTS = {
 
   careconnect: {
     question: 'What happens when a caregiver logs a dose',
-    caption: 'Deployed as a four-service Docker stack on AWS EC2.',
+    caption: 'Deployed as a four-service Docker stack on AWS.',
     stages: [
       {
         label: 'Client',
@@ -112,13 +169,13 @@ export const BLUEPRINTS = {
       { layer: 'API', items: ['Node.js', 'Express', 'Socket.IO'] },
       { layer: 'Data', items: ['MongoDB', 'Redis', 'AWS S3'] },
       { layer: 'Access', items: ['Firebase Auth', 'JWT', 'Five-role RBAC'] },
-      { layer: 'Deploy', items: ['Docker', 'AWS EC2'] },
+      { layer: 'Deploy', items: ['Docker', 'AWS'] },
     ],
   },
 
   'comp-ledger': {
     question: 'What happens when a publisher tests an AI answer',
-    caption: 'Claims are decomposed, verified against five sources, scored, and exported as signed evidence.',
+    caption: 'Claims are decomposed, verified against five sources, scored, and exported as hashed evidence.',
     stages: [
       {
         label: 'Input',
@@ -156,7 +213,7 @@ export const BLUEPRINTS = {
         label: 'Deliver',
         nodes: [
           { id: 'sse', name: 'Live ledger', tech: 'Server-Sent Events', detail: 'Scored claims stream to the React client over SSE, so results appear one by one instead of after the whole run.' },
-          { id: 'export', name: 'Signed export', tech: 'SHA-256 · AWS S3', detail: 'The evidence record is signed with SHA-256 and written to S3 with the hash mirrored in object metadata, which makes it tamper-evident.' },
+          { id: 'export', name: 'Hashed export', tech: 'SHA-256 · AWS S3', detail: 'The evidence record is hashed with SHA-256 and written to S3 with the hash mirrored in object metadata, which makes it tamper-evident.' },
         ],
       },
     ],
@@ -166,14 +223,14 @@ export const BLUEPRINTS = {
       { title: 'Each claim meets the archive', body: 'Claims are matched against the publisher’s own articles to find the reporting they may have come from.', nodes: ['corpus'] },
       { title: 'Five outside sources are checked', body: 'The same claim is looked up across encyclopedic, web, academic, and news sources, with timestamps from the Wayback Machine.', nodes: ['wikipedia', 'google', 'openalex', 'gdelt', 'wayback'] },
       { title: 'Common knowledge scores low', body: 'The more independent sources carry a claim, the lower its exclusivity. A judge then returns a verdict the publisher can read.', nodes: ['score', 'judge'] },
-      { title: 'Evidence that holds up', body: 'Results stream in live, and the final record is exported with a SHA-256 signature for licensing negotiations.', nodes: ['sse', 'export'] },
+      { title: 'Evidence that holds up', body: 'Results stream in live, and the final record is exported with a SHA-256 hash for licensing negotiations.', nodes: ['sse', 'export'] },
     ],
     stack: [
       { layer: 'Interface', items: ['React', 'Vite', 'Tailwind CSS'] },
       { layer: 'API', items: ['Node.js', 'Express', 'SSE', 'JWT', 'Rate limiting'] },
       { layer: 'Data', items: ['PostgreSQL', 'pgvector', 'RSS ingestion'] },
       { layer: 'AI', items: ['Claude', 'AWS Bedrock', 'Titan embeddings'] },
-      { layer: 'Evidence', items: ['SHA-256 signing', 'AWS S3'] },
+      { layer: 'Evidence', items: ['SHA-256 hashing', 'AWS S3'] },
     ],
   },
 

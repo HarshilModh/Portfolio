@@ -15,8 +15,8 @@ export function CaseStudy({ slug }) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    document.title = `${project.title} — Case study · Harshil Modh`;
-    return () => { document.title = 'Harshil Modh — Software Engineer · Full Stack & AI'; };
+    document.title = `${project.title} | Case study · Harshil Modh`;
+    return () => { document.title = 'Harshil Modh | Software Engineer · Full Stack & AI'; };
   }, [project.title]);
 
   const { caseStudy } = project;

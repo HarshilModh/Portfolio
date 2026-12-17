@@ -6,15 +6,15 @@ import {
   SiGraphql, SiOpenai, SiClaude, SiGooglegemini, SiLangchain,
   SiAmazonwebservices, SiDocker, SiGithubactions, SiLinux,
   SiPytest, SiClerk, SiFirebase, SiJsonwebtokens, SiStripe, SiSpringboot,
+  SiRedux, SiVite, SiZod, SiKubernetes, SiVercel, SiVitest, SiPostman, SiGit,
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa6';
-import { TbBrandAzure } from 'react-icons/tb';
 import {
-  Axis3d, BarChart3, Boxes, Database, FileSearch, Infinity as InfinityIcon, KeyRound,
-  ListOrdered, Plug, ShieldCheck, Waypoints, Webhook, Workflow,
+  Axis3d, BarChart3, Box, Boxes, Braces, Database, FileSearch, Fingerprint, Gauge,
+  Infinity as InfinityIcon, KeyRound, ListOrdered, Plug, ShieldCheck, Workflow, Wrench, Zap,
 } from 'lucide-react';
 
-// Official brand silhouettes from Simple Icons, Font Awesome, and Tabler.
+// Official brand silhouettes from Simple Icons and Font Awesome.
 // Concepts and tools without a brand mark (SQL, RAG, RBAC, etc.) use a matching Lucide glyph.
 const LOGOS = {
   JavaScript: SiJavascript,
@@ -37,14 +37,17 @@ const LOGOS = {
   MongoDB: SiMongodb,
   Redis: SiRedis,
   Prisma: SiPrisma,
-  'Socket.IO': SiSocketdotio,
+  'WebSockets (Socket.IO)': SiSocketdotio,
   GraphQL: SiGraphql,
-  'OpenAI API': SiOpenai,
+  OpenAI: SiOpenai,
   Claude: SiClaude,
   Gemini: SiGooglegemini,
   LangChain: SiLangchain,
-  'AWS EC2 / S3 / Bedrock': SiAmazonwebservices,
-  'Azure Container Apps': TbBrandAzure,
+  'AWS Bedrock': SiAmazonwebservices,
+  'AWS (S3, Bedrock)': SiAmazonwebservices,
+  'Vercel AI SDK': SiVercel,
+  Vercel: SiVercel,
+  Kubernetes: SiKubernetes,
   Docker: SiDocker,
   'GitHub Actions': SiGithubactions,
   Linux: SiLinux,
@@ -53,6 +56,12 @@ const LOGOS = {
   'Firebase Auth': SiFirebase,
   JWT: SiJsonwebtokens,
   Stripe: SiStripe,
+  Redux: SiRedux,
+  Vite: SiVite,
+  Zod: SiZod,
+  Vitest: SiVitest,
+  Postman: SiPostman,
+  Git: SiGit,
 };
 
 const GLYPHS = {
@@ -62,13 +71,17 @@ const GLYPHS = {
   RAG: FileSearch,
   MCP: Plug,
   LangGraph: Workflow,
-  Embeddings: Waypoints,
   pgvector: Axis3d,
   Qdrant: Boxes,
   'CI/CD': InfinityIcon,
   OAuth: KeyRound,
   RBAC: ShieldCheck,
-  'HMAC webhooks': Webhook,
+  'HMAC-SHA256': Fingerprint,
+  'Rate Limiting': Gauge,
+  'REST APIs': Braces,
+  'Tool Calling': Wrench,
+  Inngest: Zap,
+  E2B: Box,
 };
 
 export function TechLogo({ name }) {

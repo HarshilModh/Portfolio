@@ -15,15 +15,15 @@ export const PROFILE = {
 
 export const ABOUT = {
   heading: 'A LITTLE\nABOUT ME.',
-  statement: 'I’m a software engineer in Jersey City, NJ who likes the whole path — from the first interface a person touches to the last query that answers them.',
+  statement: 'I’m a software engineer in Jersey City, NJ who likes the whole path, from the first interface a person touches to the last query that answers them.',
   paragraphs: [
     'Most days that means React or Next.js on the front, Node, Express or FastAPI behind it, and Postgres, MongoDB and Redis underneath. Lately a lot of it is AI work: retrieval pipelines, agents with real guardrails, and keeping the parts that have to be predictable in ordinary, testable code.',
-    'I also teach. As a teaching assistant I read a lot of other people’s code every week, which is the fastest way I know to get better at writing my own — and a good excuse to build tools that take the repetitive parts away.',
+    'I have also taught. As a software engineering TA at Stevens I read a lot of other people’s code every week, which is the fastest way I know to get better at writing my own, and a good excuse to build tools that take the repetitive parts away.',
   ],
   stats: [
-    { value: 100, suffix: '+', label: 'graduate developers mentored' },
+    { value: 100, suffix: '+', label: 'students and TAs supported in code reviews' },
     { value: 2, suffix: 'K+', label: 'npm downloads of my open-source CLI' },
-    { value: 3.86, decimals: 2, suffix: ' / 4.0', label: 'GPA on the M.S.' },
+    { value: 3.86, decimals: 2, suffix: ' / 4.00', label: 'GPA on the M.S.' },
   ],
 };
 
@@ -61,43 +61,55 @@ export const NAV_LINKS = [
 export const EXPERIENCE_DATA = [
   {
     "id": 10,
-    "role": "Software Engineer, AI",
+    "role": "Software Engineer",
     "organization": "GenAI Consulting",
-    "period": "Jan 2026 – May 2026",
+    "period": "May 2026 to Present",
     "location": "Princeton, NJ",
-    "description": "Built a full-stack AI sales platform for a pharmaceutical client's field team, with reliable data access and production guardrails.",
+    "description": "Building a pharma sales-intelligence platform that helps each rep decide which doctors to visit, with guardrails around every AI call.",
     "bullets": [
-      "Built the React/TypeScript rep app that tells reps which doctors to visit next and briefs them before each visit, serving live queries over 71K+ rows across 10 tables.",
-      "Built a RAG assistant that refuses to answer unverifiable numbers, with fail-closed Python guardrails that block patient data and off-label requests; answered about 96% of 70 live test questions in 2–4 seconds.",
-      "Deployed on Azure Container Apps with managed identity and scale-to-zero, removing $263/month in idle cost; backed by 760+ pytest tests."
+      "Engineered a full-stack pharma sales-intelligence platform (Python, React) on a FastAPI layer with cached dimension tables and filtered SQL over 41K prescriptions and 27K calls, ranking doctors for each rep's visits; 700+ pytest tests.",
+      "Developed a generative AI RAG agent with 6 typed tools and a 4-call cap that answered 96% of a 70-question check in 2-4s.",
+      "Prevented hallucinated figures and unsafe output: fail-closed compliance rules drive every pick (the LLM never ranks), a traceability check withholds any untraceable number, and guardrails wrap every AI call, plus opt-out redaction.",
+      "Containerized the platform with Docker for its move to AWS; ran POC discovery with commercial leaders.",
+      "Generated a 2,000-doctor, 104-week synthetic dataset with AI-assisted development tools, reviewing and testing all AI code."
     ],
     "tags": [
-      "React",
       "Python",
+      "TypeScript",
       "FastAPI",
-      "Azure",
-      "Docker"
+      "OpenAI API",
+      "Gemini API",
+      "React 19",
+      "PostgreSQL",
+      "AWS",
+      "pytest"
     ],
-    "metric": "71K+",
-    "metricLabel": "rows powering live analytics"
+    "metric": "96%",
+    "metricLabel": "of a 70-question check answered"
   },
   {
     "id": 1,
-    "role": "Teaching Assistant · CS 546",
+    "role": "Software Engineer TA",
     "organization": "Stevens Institute of Technology",
-    "period": "Sep 2025 – Aug 2026",
+    "period": "Sept 2025 to Aug 2026",
     "location": "Hoboken, NJ",
-    "description": "Helping graduate developers build better software, and building tools that make teaching it easier.",
+    "description": "Built backends, frontends, and grading tools for departmental web apps, and reviewed code for graduate developers.",
     "bullets": [
-      "Published canvas-grade-manager, an npm CLI on the Canvas API with 2,000+ downloads, adopted by 6+ teaching assistants across two semesters.",
-      "Built a grading framework covering HTTP responses, JSON contracts, authentication, and database state, cutting grading turnaround by 80%.",
-      "Mentored 100+ graduate students through 80+ weekly code reviews, cutting critical defects by 30%, and debugged 50+ student defects in async, middleware, and auth flows."
+      "Developed Node.js, Express, GraphQL (Apollo Server) and MongoDB backends with typed schemas, resolvers, validation middleware and auth flows, plus React and Next.js frontends with SSR/CSR data fetching for departmental web apps.",
+      "Created a Node.js auto-grader testing HTTP responses, auth and DB state, cutting turnaround by 80%.",
+      "Published canvas-grade-manager, an open-source npm CLI on the Canvas API with setup and usage documentation, automating bulk downloads, late penalties and grade reports; 1,300+ weekly downloads at launch, adopted by 6+ TAs over two semesters.",
+      "Debugged 50+ async/auth bugs in 80+ weekly code reviews for 100+ students and TAs; cut critical defects 30%, fix time 60%."
     ],
     "tags": [
       "Node.js",
-      "Canvas API",
-      "Testing",
-      "Mentorship"
+      "Express",
+      "GraphQL",
+      "Apollo Server",
+      "MongoDB",
+      "React",
+      "Next.js",
+      "npm",
+      "Canvas API"
     ],
     "metric": "80%",
     "metricLabel": "faster grading turnaround"
@@ -106,20 +118,25 @@ export const EXPERIENCE_DATA = [
     "id": 3,
     "role": "Software Engineer",
     "organization": "Grownited",
-    "period": "Jun 2023 – Jun 2024",
+    "period": "June 2023 to June 2024",
     "location": "India",
     "description": "Built and shipped CRM backends and role-aware dashboards, with a focus on performance and secure access.",
     "bullets": [
-      "Architected modular CRM backends in Node.js, Express, and MongoDB, securing 15+ production endpoints with JWT, RBAC, validation middleware, and authorization failure-path tests.",
-      "Cut API latency by 50% and database reads by 40% through query-plan analysis, index tuning, and Redis TTL caching.",
-      "Built role-aware React and Angular dashboards that cut reporting turnaround by 35%; shipped Dockerized services to AWS through GitHub Actions CI/CD."
+      "Engineered modular CRM backends in Node.js, Express and MongoDB with layered services and standardized API contracts; secured 15+ production endpoints using JWT, RBAC, validation middleware and authorization failure-path tests.",
+      "Added Redis TTL caching, query-plan analysis and index tuning, cutting API latency by 50% and database reads by 40%.",
+      "Delivered role-aware React and Angular dashboards with protected navigation, multi-step form validation and reusable Google Maps search components, cutting reporting turnaround by 35%.",
+      "Containerized services with Docker and shipped to AWS through GitHub Actions CI/CD; reviewed PRs across the team."
     ],
     "tags": [
       "Node.js",
+      "Express",
       "MongoDB",
       "Redis",
       "React",
-      "AWS"
+      "Angular",
+      "Docker",
+      "AWS",
+      "GitHub Actions"
     ],
     "metric": "50%",
     "metricLabel": "lower API latency"
@@ -131,7 +148,7 @@ export const ADDITIONAL_EXPERIENCE = [
     "id": 2,
     "role": "Peer Mentor",
     "organization": "Stevens Institute of Technology",
-    "period": "Sep 2025 - Present",
+    "period": "Sep 2025 - Dec 2025",
     "location": "Hoboken, NJ",
     "description": "Mentored students by offering academic support, study strategies, and technical guidance in computer science courses. Helped peers navigate challenging concepts, assignments, and project workflows while promoting best practices in problem solving and collaboration.",
     "tags": [
@@ -226,16 +243,16 @@ export const EDUCATION_DATA = [
     "id": 1,
     "degree": "M.S. in Computer Science",
     "school": "Stevens Institute of Technology",
-    "year": "2024 – 2026",
+    "year": "2024 to May 2026",
     "location": "Hoboken, New Jersey",
-    "details": "3.86 / 4.0 GPA",
+    "details": "3.86 / 4.00 GPA",
     "award": "Winner, AWS Publishing & Media Innovation Hackathon, NYC"
   },
   {
     "id": 2,
     "degree": "B.E. in Computer Science",
     "school": "LDRP Institute of Technology and Research",
-    "year": "2019 – 2023",
+    "year": "2019 to 2023",
     "location": "Gujarat, India",
     "details": ""
   }
@@ -243,32 +260,74 @@ export const EDUCATION_DATA = [
 
 export const PROJECTS = [
   {
+    "title": "Rehearse",
+    "oneLiner": "Practice coding interviews with an AI assistant, graded on how you work.",
+    "kinds": ["AI", "Dev tools"],
+    "tagline": "AI-assisted coding interview platform",
+    "category": "Developer tools / AI",
+    "description": "A browser IDE for practicing the interview round where you are allowed to use AI.",
+    "detailedDescription": "Candidates fix seeded bugs in real repositories next to a Claude or Gemini assistant that reads but never edits code. Every attempt runs in an isolated sandbox and is graded on process, not just passing tests.",
+    "impact": "7 process areas graded from session telemetry. 650+ tests.",
+    "stat": "7",
+    "statLabel": "process areas graded per session",
+    "slug": "rehearse",
+    "noMockup": true,
+    "caseStudy": {
+      "role": "Full stack & AI",
+      "summary": "A browser IDE where candidates fix seeded bugs in real repos beside an AI assistant, then see how well they worked with it.",
+      "problem": "More companies now allow an AI assistant in the coding round, so the interviewer judges what you ask, what you check, and what you trust. Passing tests alone cannot show that. Rehearse gives candidates a realistic place to practice and grades the process behind the result.",
+      "decisions": [
+        { "title": "A real IDE, an assistant that never edits", "body": "React browser IDE (Monaco, xterm.js over WebSocket to a Node.js node-pty server) where candidates fix 6 of about 20 seeded bugs in real Express, Spring Boot and Python repos, next to a Claude or Gemini assistant that reads but never edits code." },
+        { "title": "Every attempt is isolated", "body": "Each attempt runs in a sandbox (network-off Docker locally, E2B microVMs when hosted) that restores original tests on scored runs, behind Sandbox, AIProvider and Store interfaces so one codebase runs self-hosted or hosted." },
+        { "title": "Rules grade, the model narrates", "body": "Versioned, rule-based grading of 7 process areas from session telemetry (test runs, pastes, diffs, timing), with the LLM kept to the narrative, plus an untrusted-assistant round tracking which subtly wrong AI fixes the candidate caught." },
+        { "title": "Formats as validated data", "body": "5 Zod-validated round templates with session replay, staged builds and bring-your-own-repo; 650+ tests." }
+      ],
+      "results": [
+        { "value": "7", "label": "process areas graded" },
+        { "value": "6", "label": "seeded bugs per attempt" },
+        { "value": "5", "label": "round templates" },
+        { "value": "650+", "label": "tests" }
+      ]
+    },
+    "featured": true,
+    "tech": ["TypeScript", "React", "Node.js", "WebSocket", "Docker", "Vercel AI SDK", "Zod"],
+    "features": [
+      "Browser IDE with Monaco and an xterm.js terminal over WebSocket.",
+      "A Claude or Gemini assistant that reads the repository but never edits code.",
+      "Scored runs restore the original tests inside an isolated sandbox.",
+      "Rule-based grading of 7 process areas from session telemetry."
+    ],
+    "github": "https://github.com/HarshilModh/ai-interview-lab",
+    "link": null
+  },
+  {
     "title": "CodePulse",
     "oneLiner": "Scores a repository’s health on every push, with AI agents that explain why.",
     "kinds": ["AI", "Dev tools"],
-    "tagline": "AI code health platform",
+    "tagline": "Full-stack code health and review platform",
     "category": "Developer tools / AI",
     "description": "Understand the health of a codebase, from every commit to the bigger architectural picture.",
-    "detailedDescription": "A GitHub-integrated code health platform that turns every push into five parallel analysis jobs. Repository scoring, AI investigation, and real-time updates bring actionable insights into the developer workflow.",
-    "impact": "5 parallel analysis jobs. One code health score in under 60 seconds.",
-    "stat": "<60s",
-    "statLabel": "to score a repo after each push",
+    "detailedDescription": "A GitHub-integrated code health platform that turns every push into five parallel analysis jobs and a 0 to 100 health score. Fault-tolerant run tracking, AI investigation, and real-time updates bring actionable insights into the developer workflow.",
+    "impact": "5 parallel workers. One 0 to 100 health score for every push.",
+    "stat": "5",
+    "statLabel": "parallel workers on every push",
     "slug": "codepulse",
     "caseStudy": {
       "role": "Full stack & AI",
-      "summary": "Every push to a GitHub repo is scored 0–100 within 60 seconds, with AI agents that explain what changed and why it matters.",
+      "summary": "Every push to a GitHub repo is scored from 0 to 100, with AI agents that explain what changed and why it matters.",
       "problem": "Code quality signals are scattered: complexity, vulnerabilities, dead code, coverage, and architectural drift each live in a different tool, and none of them tie back to the push that moved the needle. CodePulse brings them into one score and one conversation.",
       "decisions": [
-        { "title": "Fan-out, fan-in analysis", "body": "Each push becomes five parallel BullMQ jobs (complexity, vulnerabilities, dead code, coverage, drift) that fan back in to a single 0–100 score, so total time is the slowest analysis rather than the sum." },
-        { "title": "Semantic drift detection", "body": "OpenAI embeddings stored in pgvector let drift show up as cosine distance, searched in under 50ms. K-Means groups related files on a multi-tenant PostgreSQL and Prisma schema of 14 models." },
-        { "title": "Agents that stream", "body": "Six-tool RAG code chat, root-cause investigation, multi-agent design debate, and codebase tours stream over SSE with sub-400ms time-to-first-response, and are exposed to IDEs through an MCP server." },
-        { "title": "Production plumbing", "body": "Clerk auth, Stripe billing tiers, HMAC-verified webhooks, and hashed API keys. PR health comments and live score updates travel through Redis Pub/Sub and Socket.IO." }
+        { "title": "Fan-out, fan-in analysis", "body": "Next.js/TypeScript dashboard, Node.js/Express API and PostgreSQL, connected via a GitHub App. Each push fans out over Redis and BullMQ to 5 parallel workers with retries and backoff, then into a 0 to 100 health score." },
+        { "title": "Runs that survive failure", "body": "A 6-state PostgreSQL state machine tracks every run, with idempotent per-category writes keyed by (run, category), a staleness sweeper with 4 checks, and DB-claimed exactly-once PR comments." },
+        { "title": "Agents on one shared registry", "body": "4 OpenAI tool-calling agents share one 7-tool registry, streamed over SSE and exposed through an MCP server over stdio and HTTP/SSE." },
+        { "title": "Semantic drift detection", "body": "Each file is embedded into pgvector. Files below 0.72 cosine similarity to their 5 nearest neighbors are flagged as drifting." },
+        { "title": "Production plumbing", "body": "Live score updates and PR health comments over Redis Pub/Sub and Socket.IO. Clerk auth, Stripe billing tiers, HMAC-verified webhooks, and hashed API keys." }
       ],
       "results": [
-        { "value": "<60s", "label": "push to score" },
-        { "value": "5", "label": "parallel analyses" },
-        { "value": "<50ms", "label": "drift search" },
-        { "value": "<400ms", "label": "time to first response" }
+        { "value": "5", "label": "parallel workers" },
+        { "value": "6", "label": "run states in PostgreSQL" },
+        { "value": "4", "label": "tool-calling agents" },
+        { "value": "7", "label": "tools in one registry" }
       ]
     },
     "featured": true,
@@ -287,12 +346,63 @@ export const PROJECTS = [
     ],
     "features": [
       "Scores complexity, vulnerabilities, dead code, test coverage, and architectural drift on every push.",
-      "Six-tool RAG chat, root-cause investigation, multi-agent debate, and guided codebase tours stream over SSE with sub-400ms time-to-first-response.",
-      "Semantic architectural-drift detection uses embeddings and pgvector search in under 50ms.",
+      "4 tool-calling agents share one 7-tool registry and stream over SSE.",
+      "Drift detection flags files below 0.72 cosine similarity to their 5 nearest neighbors with pgvector.",
       "A GitHub App delivers PR health comments, with live score updates, SVG badges, and weekly digests.",
       "MCP tools expose the AI agents to Claude and Cursor; Clerk and Stripe support authentication and billing."
     ],
     "github": "https://github.com/HarshilModh/code_Pulse",
+    "link": null
+  },
+  {
+    "title": "CoMP Ledger",
+    "oneLiner": "Traces AI-generated claims back to the original reporting.",
+    "kinds": ["AI"],
+    "tagline": "AI content attribution platform",
+    "category": "AI / Research",
+    "description": "Trace AI-generated claims back to original reporting, with evidence publishers can inspect.",
+    "detailedDescription": "An AWS hackathon-winning content attribution platform that decomposes AI answers into factual claims and evaluates the evidence linking those claims to a publisher’s archive.",
+    "impact": "AWS Hackathon Winner",
+    "stat": "1st",
+    "statLabel": "AWS media hackathon, NYC",
+    "slug": "comp-ledger",
+    "caseStudy": {
+      "role": "Winner, AWS Hackathon · Backend & AI pipeline",
+      "summary": "A platform that tests whether an AI answer drew on a publisher's reporting, and produces evidence the publisher can use in licensing negotiations.",
+      "problem": "When an AI answer reflects original reporting, publishers have no way to show it. Proving attribution means separating original reporting from common knowledge, and keeping a record that holds up.",
+      "decisions": [
+        { "title": "Claims, not answers", "body": "Claude on AWS Bedrock splits an AI answer into factual claims and matches them to the publisher's archive via Titan embeddings in pgvector. Each claim is then checked against five external sources (Wikipedia, Google Search, OpenAlex, GDELT, and the Wayback Machine) before a Claude judge returns a structured verdict." },
+        { "title": "Exclusivity scoring", "body": "Each claim is scored inversely to how many independent sources carry it. Common knowledge scores low and original reporting scores high." },
+        { "title": "Ingestion and storage", "body": "RSS-driven corpus ingestion into PostgreSQL with pgvector, behind a Node.js and Express API with 41 REST endpoints, JWT auth, and rate limiting." },
+        { "title": "Evidence you can trust", "body": "Scored claims stream to the React client over Server-Sent Events. Exports are hashed with SHA-256 and written to S3 with the hash mirrored in object metadata, making them tamper-evident." }
+      ],
+      "results": [
+        { "value": "1st", "label": "AWS hackathon, NYC" },
+        { "value": "41", "label": "REST endpoints" },
+        { "value": "5", "label": "verification sources" },
+        { "value": "SHA-256", "label": "hashed evidence exports" }
+      ]
+    },
+    "featured": true,
+    "theme": "amber",
+    "tech": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "pgvector",
+      "AWS Bedrock",
+      "Claude",
+      "SSE",
+      "AWS S3"
+    ],
+    "features": [
+      "Claude breaks model answers into factual claims and scores them against a publisher’s reporting.",
+      "An exclusivity model scores claims inversely to the number of independent sources.",
+      "A research pipeline checks Wikipedia, Google, OpenAlex, GDELT, and the Wayback Machine.",
+      "A Claude judge returns structured verdicts streamed over SSE, behind 41 REST endpoints.",
+      "SHA-256 hashed evidence exports to S3 provide a tamper-evident licensing record."
+    ],
+    "github": "https://github.com/HarshilModh/comp_Ledger",
     "link": null
   },
   {
@@ -315,7 +425,7 @@ export const PROJECTS = [
         { "title": "Caching and stateless sessions", "body": "Redis caching and token-based stateless sessions reduced database queries by 50%." },
         { "title": "Real-time communication", "body": "Socket.IO group chat with edit history, read receipts, and admin-only deletion. One-tap emergency alerts reach every group member through in-app notifications, chat, and email." },
         { "title": "Correct under concurrency", "body": "Four background jobs handle recurring tasks, overdue detection, deduplicated reminders, and cleanup. Medication dose tracking stays accurate when several caregivers write at once." },
-        { "title": "Deployment", "body": "A four-service Docker stack on AWS EC2, with S3 pre-signed URLs securing document access." }
+        { "title": "Deployment", "body": "A four-service Docker stack on AWS, with S3 pre-signed URLs securing document access." }
       ],
       "results": [
         { "value": "40+", "label": "secured endpoints" },
@@ -347,7 +457,7 @@ export const PROJECTS = [
       "Real-time group chat with edit history, read receipts, and admin-only message deletion.",
       "One-tap emergency alerts reach group members through notifications, chat, and email.",
       "Atomic medication logging and four background jobs keep recurring tasks and reminders accurate.",
-      "Redis caching reduces database queries by 50%; a four-service Docker stack runs on AWS EC2."
+      "Redis caching reduces database queries by 50%; a four-service Docker stack runs on AWS."
     ],
     "link": "https://care-connect-five-alpha.vercel.app",
     "github": "https://github.com/HarshilModh/Care_Connect",
@@ -358,56 +468,6 @@ export const PROJECTS = [
     },
     "category": "Full stack / Real time",
     "theme": "green"
-  },
-  {
-    "title": "CoMP Ledger",
-    "oneLiner": "Traces AI-generated claims back to the original reporting.",
-    "kinds": ["AI"],
-    "tagline": "AI content attribution platform",
-    "category": "AI / Research",
-    "description": "Trace AI-generated claims back to original reporting, with evidence publishers can inspect.",
-    "detailedDescription": "An AWS hackathon-winning content attribution platform that decomposes AI answers into factual claims and evaluates the evidence linking those claims to a publisher’s archive.",
-    "impact": "AWS Hackathon Winner",
-    "stat": "1st",
-    "statLabel": "AWS media hackathon, NYC",
-    "slug": "comp-ledger",
-    "caseStudy": {
-      "role": "AWS hackathon winner · Backend & AI pipeline",
-      "summary": "A platform that tests whether an AI answer drew on a publisher's reporting, and produces evidence the publisher can use in licensing negotiations.",
-      "problem": "When an AI answer reflects original reporting, publishers have no way to show it. Proving attribution means separating original reporting from common knowledge, and keeping a record that holds up.",
-      "decisions": [
-        { "title": "Claims, not answers", "body": "Claude decomposes an AI answer into factual claims. Each claim is checked against five external sources (Wikipedia, Google Search, OpenAlex, GDELT, and the Wayback Machine) before a Claude judge returns a structured verdict." },
-        { "title": "Exclusivity scoring", "body": "Each claim is scored inversely to how many independent sources carry it. Common knowledge scores low and original reporting scores high." },
-        { "title": "Ingestion and storage", "body": "RSS-driven corpus ingestion into PostgreSQL with pgvector, behind a Node.js and Express API with 40 REST endpoints, JWT auth, and rate limiting." },
-        { "title": "Evidence you can trust", "body": "Scored claims stream to the React client over Server-Sent Events. Exports are signed with SHA-256 and written to S3 with the hash mirrored in object metadata, making them tamper-evident." }
-      ],
-      "results": [
-        { "value": "1st", "label": "AWS hackathon, NYC" },
-        { "value": "40", "label": "REST endpoints" },
-        { "value": "5", "label": "verification sources" },
-        { "value": "SHA-256", "label": "signed evidence exports" }
-      ]
-    },
-    "featured": true,
-    "theme": "amber",
-    "tech": [
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "AWS Bedrock",
-      "Claude",
-      "SSE",
-      "AWS S3"
-    ],
-    "features": [
-      "Claude breaks model answers into factual claims and scores them against a publisher’s reporting.",
-      "An exclusivity model scores claims inversely to the number of independent sources.",
-      "A research pipeline checks Wikipedia, Google, OpenAlex, GDELT, and the Wayback Machine.",
-      "A Claude judge returns structured verdicts streamed over SSE across 40 endpoints.",
-      "SHA-256 signed evidence exports to S3 provide a tamper-evident licensing record."
-    ],
-    "github": null,
-    "link": null
   },
   {
     "title": "PeerPrep",
@@ -770,19 +830,31 @@ export const ADDITIONAL_PROJECTS = [
 
 export const SKILL_GROUPS = [
   {
-    "name": "Interfaces",
-    "items": ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query"]
+    "name": "Languages",
+    "items": ["TypeScript", "JavaScript", "Python", "SQL", "Java", "C", "C++"]
   },
   {
-    "name": "APIs & data",
-    "items": ["Node.js", "Express", "FastAPI", "Python", "Java", "Spring Boot", "PostgreSQL", "MongoDB", "Redis", "Prisma", "BullMQ", "Socket.IO"]
+    "name": "Databases",
+    "items": ["PostgreSQL", "MongoDB", "Redis", "pgvector", "Qdrant", "Prisma"]
   },
   {
-    "name": "AI systems",
-    "items": ["OpenAI API", "Claude", "Gemini", "RAG", "MCP", "Embeddings", "pgvector"]
+    "name": "Backend",
+    "items": ["Node.js", "Express", "FastAPI", "REST APIs", "GraphQL", "WebSockets (Socket.IO)", "BullMQ", "Inngest", "Zod", "Spring Boot"]
   },
   {
-    "name": "Ship & run",
-    "items": ["AWS EC2 / S3 / Bedrock", "Azure Container Apps", "Docker", "GitHub Actions", "pytest", "Clerk", "Stripe"]
+    "name": "Frontend",
+    "items": ["React", "Next.js", "Redux", "Angular", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Recharts"]
+  },
+  {
+    "name": "AI / LLM",
+    "items": ["LangChain", "LangGraph", "Vercel AI SDK", "OpenAI", "Claude", "AWS Bedrock", "Gemini", "RAG", "Tool Calling", "MCP"]
+  },
+  {
+    "name": "Cloud / DevOps",
+    "items": ["AWS (S3, Bedrock)", "Docker", "Kubernetes", "E2B", "GitHub Actions", "CI/CD", "Vercel", "Linux"]
+  },
+  {
+    "name": "Auth / Testing",
+    "items": ["JWT", "OAuth", "RBAC", "HMAC-SHA256", "Rate Limiting", "Clerk", "Firebase Auth", "Stripe", "pytest", "Vitest", "Postman", "Git"]
   }
 ];

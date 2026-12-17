@@ -28,10 +28,10 @@ The production site is generated in `dist/`. It can be deployed with the existin
 
 Project demo and source links are optional. Only add a link when the actual destination is known. The contact form creates a draft through the visitor’s email application; it does not send email or require a backend. The draft remains in the form after submission.
 
-Content was refreshed from the two supplied software engineering resumes. Shared facts use the resume values: GenAI Consulting from January 2026, Grownited from June 2023 to June 2024, and Stevens GPA 3.9/4.0. Existing additional projects and community experience remain available in expandable sections. CoMP Ledger has a contact action because no project-specific repository was provided.
+Content was refreshed from the December 2026 resume: GenAI Consulting from May 2026 to present, Grownited from June 2023 to June 2024, and Stevens GPA 3.86/4.00. Existing additional projects and community experience remain available in expandable sections.
 
 The project visuals are typographic covers describing each project, not screenshots of application data. Public CareConnect links use the verified care-connect-five-alpha.vercel.app deployment. Motion respects the visitor’s reduced-motion setting.
 
-Featured projects appear immediately after a shorter introduction, followed by Experience and Skills. The skills section uses brand silhouettes from the installed Simple Icons, Font Awesome, and Tabler icon sets. Skills that describe concepts rather than brands keep their text labels.
+Featured projects appear immediately after a shorter introduction, followed by Experience and Skills. The skills section uses brand silhouettes from the installed Simple Icons and Font Awesome icon sets. Skills that describe concepts rather than brands keep their text labels.
 
 Featured projects are visible together in a responsive gallery, with direct links to details, source, and live apps. The hero retains a short scroll transition and a direct project link; experience and skills stay in normal page flow. The downloadable resume PDF is supplied locally and is excluded from the requested code-only GitHub push.
